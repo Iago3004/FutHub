@@ -1,0 +1,86 @@
+{
+  "name": "PlayerProfile",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "cpf": {
+      "type": "string"
+    },
+    "altura": {
+      "type": "number"
+    },
+    "peso": {
+      "type": "number"
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "goleiro",
+        "zagueiro",
+        "lateral",
+        "volante",
+        "meio-campo",
+        "atacante"
+      ]
+    },
+    "avatar_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "cpf",
+    "altura",
+    "peso",
+    "position"
+  ],
+  "security": {
+    "read": "authenticated",
+    "create": "authenticated",
+    "update": "owner",
+    "delete": "owner"
+  },
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

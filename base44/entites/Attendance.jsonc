@@ -1,0 +1,33 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "game_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmado",
+        "recusado"
+      ]
+    }
+  },
+  "required": [
+    "game_id",
+    "user_id",
+    "status"
+  ],
+  "security": {
+    "read": "authenticated",
+    "create": "authenticated",
+    "update": "owner",
+    "delete": "owner"
+  }
+}

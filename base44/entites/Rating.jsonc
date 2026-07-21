@@ -1,0 +1,83 @@
+{
+  "name": "Rating",
+  "type": "object",
+  "properties": {
+    "team_id": {
+      "type": "string"
+    },
+    "rated_user_id": {
+      "type": "string"
+    },
+    "rated_user_name": {
+      "type": "string"
+    },
+    "rated_by_id": {
+      "type": "string"
+    },
+    "rated_by_name": {
+      "type": "string"
+    },
+    "velocidade": {
+      "type": "number"
+    },
+    "forca": {
+      "type": "number"
+    },
+    "drible": {
+      "type": "number"
+    },
+    "chute": {
+      "type": "number"
+    },
+    "defesa": {
+      "type": "number"
+    },
+    "passe": {
+      "type": "number"
+    },
+    "fisico": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "team_id",
+    "rated_user_id",
+    "rated_by_id"
+  ],
+  "security": {
+    "read": "authenticated",
+    "create": "authenticated",
+    "update": "owner",
+    "delete": "owner"
+  },
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": null,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
